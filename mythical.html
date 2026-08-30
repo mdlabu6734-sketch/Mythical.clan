@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYTHICAL — Join the Clan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #0a0c16;
+    --deep: #12162a;
+    --panel: #171c34;
+    --line: rgba(201,162,39,0.16);
+    --gold: #c9a227;
+    --gold-bright: #e8c86b;
+    --silver: #9aa3bd;
+    --bronze: #a9743c;
+    --ember: #7d3535;
+    --parchment: #e9e4d4;
+    --muted: #8790aa;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(201,162,39,0.09), transparent 60%),
+      radial-gradient(ellipse 700px 600px at 85% 20%, rgba(125,53,53,0.10), transparent 55%),
+      var(--void);
+    color:var(--parchment);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  a{color:inherit;}
+
+  .constellation{
+    position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+  }
+
+  /* ===== NAV ===== */
+  .nav{
+    position:relative; z-index:5;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px clamp(20px,5vw,64px);
+  }
+  .brand{
+    font-family:'Cinzel', serif; font-weight:700; letter-spacing:0.14em;
+    font-size:15px; color:var(--gold-bright);
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand svg{width:20px;height:20px;}
+  .nav-meta{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);
+    letter-spacing:0.06em;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; z-index:2;
+    min-height:min(92vh, 780px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:40px 24px 60px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.32em; color:var(--gold);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:28px;
+    opacity:0; animation: rise 0.9s ease forwards 0.1s;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:''; width:28px; height:1px; background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .eyebrow::after{ background:linear-gradient(90deg, var(--gold), transparent); }
+
+  .title{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:clamp(58px, 13vw, 148px);
+    line-height:0.92;
+    letter-spacing:0.02em;
+    background:linear-gradient(180deg, #f5e8bf 0%, var(--gold) 45%, #8a6a1e 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 0 46px rgba(201,162,39,0.25));
+    opacity:0; animation: rise 1s ease forwards 0.25s;
+    position:relative;
+  }
+
+  .subtitle{
+    margin-top:22px;
+    font-size:clamp(15px,2vw,18px);
+    color:var(--muted);
+    max-width:480px;
+    line-height:1.6;
+    opacity:0; animation: rise 0.9s ease forwards 0.45s;
+  }
+  .subtitle strong{color:var(--parchment); font-weight:600;}
+
+  .cta-row{
+    margin-top:44px;
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation: rise 0.9s ease forwards 0.6s;
+  }
+
+  .join-btn{
+    position:relative;
+    font-family:'Cinzel', serif; font-weight:700; letter-spacing:0.18em;
+    font-size:14px; color:var(--void);
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    border:none; padding:18px 42px;
+    cursor:pointer;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    box-shadow: 0 0 0 1px rgba(201,162,39,0.5), 0 18px 40px -12px rgba(201,162,39,0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .join-btn:hover{ transform:translateY(-2px); box-shadow: 0 0 0 1px rgba(232,200,107,0.8), 0 22px 46px -10px rgba(201,162,39,0.6); }
+  .join-btn:active{ transform:translateY(0); }
+  .join-btn:focus-visible{ outline:2px solid var(--gold-bright); outline-offset:4px; }
+  .join-btn.sent{ background:linear-gradient(180deg, #37c789, #1f9d68); }
+
+  .roster-count{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--muted);
+    display:flex; align-items:center; gap:8px;
+  }
+  .pulse-dot{
+    width:8px; height:8px; border-radius:50%; background:#3fd68a;
+    box-shadow:0 0 0 0 rgba(63,214,138,0.6);
+    animation: pulse 2.2s infinite;
+  }
+
+  @keyframes rise{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 0 rgba(63,214,138,0.55); }
+    70%{ box-shadow:0 0 0 9px rgba(63,214,138,0); }
+    100%{ box-shadow:0 0 0 0 rgba(63,214,138,0); }
+  }
+
+  /* ===== SECTION SHELL ===== */
+  section{ position:relative; z-index:2; padding: 90px clamp(20px,6vw,80px); }
+  .section-head{ text-align:center; max-width:600px; margin:0 auto 64px; }
+  .section-eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.28em;
+    color:var(--gold); text-transform:uppercase; margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'Cinzel', serif; font-weight:700; font-size:clamp(28px,4vw,40px);
+    color:var(--parchment); letter-spacing:0.01em;
+  }
+  .section-sub{ color:var(--muted); margin-top:14px; font-size:15px; line-height:1.65; }
+
+  /* ===== COUNCIL (Owner / Admin) ===== */
+  .council{
+    display:flex; flex-direction:column; align-items:center; gap:0;
+  }
+
+  .sigil-row{ display:flex; justify-content:center; }
+
+  .rank-card{
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+    padding:0 20px;
+  }
+
+  .sigil{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+  }
+  .sigil svg{ display:block; }
+
+  .sigil.owner{ width:132px; height:150px; }
+  .sigil.admin{ width:104px; height:118px; }
+  .sigil.member{ width:76px; height:86px; }
+
+  .sigil-glow{
+    position:absolute; inset:-30%; border-radius:50%;
+    filter:blur(28px); opacity:0.55; z-index:-1;
+  }
+  .sigil.owner .sigil-glow{ background:radial-gradient(circle, rgba(232,200,107,0.55), transparent 65%); }
+  .sigil.admin .sigil-glow{ background:radial-gradient(circle, rgba(154,163,189,0.4), transparent 65%); }
+  .sigil.member .sigil-glow{ background:radial-gradient(circle, rgba(169,116,60,0.28), transparent 65%); }
+
+  .rank-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.22em;
+    text-transform:uppercase; margin-bottom:8px;
+  }
+  .rank-tag.owner{ color:var(--gold-bright); }
+  .rank-tag.admin{ color:var(--silver); }
+  .rank-tag.member{ color:var(--bronze); }
+
+  .rank-name{
+    font-family:'Cinzel', serif; font-weight:600; font-size:20px; color:var(--parchment);
+  }
+  .rank-role{ font-size:12.5px; color:var(--muted); margin-top:4px; letter-spacing:0.02em; }
+
+  .lineage{
+    width:1px; height:56px;
+    background:linear-gradient(180deg, var(--gold), rgba(201,162,39,0.15));
+    margin: 4px auto;
+  }
+  .lineage.silver{ background:linear-gradient(180deg, var(--silver), rgba(154,163,189,0.1)); }
+
+  /* ===== MEMBER ROSTER ===== */
+  .roster-wrap{ max-width:920px; margin:0 auto; }
+  .roster-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:16px;
+    margin-top:12px;
+  }
+  .member-tile{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:20px 14px;
+    display:flex; flex-direction:column; align-items:center; gap:12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .member-tile:hover{ border-color:rgba(201,162,39,0.5); transform:translateY(-3px); }
+  .member-tile .rank-name{ font-size:14.5px; }
+  .member-tile .rank-tag{ font-size:9.5px; }
+
+  .roster-more{
+    grid-column:1/-1;
+    text-align:center;
+    padding:22px;
+    border:1px dashed var(--line);
+    color:var(--muted);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== OATH / FOOTER CTA ===== */
+  .oath{
+    max-width:640px; margin:0 auto; text-align:center;
+    padding: 100px clamp(20px,6vw,80px) 60px;
+  }
+  .oath-mark{ font-family:'Cinzel', serif; font-size:34px; color:var(--gold); margin-bottom:22px; }
+  .oath p{ color:var(--muted); font-size:15.5px; line-height:1.8; margin-bottom:36px; }
+  .oath p strong{ color:var(--parchment); }
+
+  footer{
+    position:relative; z-index:2;
+    border-top:1px solid var(--line);
+    padding:32px clamp(20px,6vw,80px);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--muted); letter-spacing:0.04em;
+  }
+
+  @media (max-width: 640px){
+    .council{ gap:8px; }
+    footer{ justify-content:center; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<canvas class="constellation" id="stars"></canvas>
+
+<nav class="nav">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 2 L14.5 9 L22 12 L14.5 15 L12 22 L9.5 15 L2 12 L9.5 9 Z" stroke="currentColor" stroke-width="1.2"/></svg>
+    MYTHICAL
+  </div>
+  <div class="nav-meta">EST. RANK CHARTER</div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">A CLAN BOUND BY LEGEND</div>
+  <h1 class="title">MYTHICAL</h1>
+  <p class="subtitle">Some clans recruit. <strong>Mythical</strong> inducts. Every rank here was earned — take the oath and your name enters the roll below.</p>
+  <div class="cta-row">
+    <button class="join-btn" id="joinBtn">JOIN CLAN</button>
+    <div class="roster-count"><span class="pulse-dot"></span> 47 SOULS ENLISTED · 3 SLOTS OPEN</div>
+  </div>
+</header>
+
+<section id="council">
+  <div class="section-head">
+    <div class="section-eyebrow">The Council</div>
+    <h2 class="section-title">Who Leads Mythical</h2>
+    <p class="section-sub">Two seats. No vacancies. The Council sets the charter every member swears to.</p>
+  </div>
+
+  <div class="council">
+    <div class="rank-card">
+      <div class="sigil owner">
+        <div class="sigil-glow"></div>
+        <svg viewBox="0 0 120 136" width="120" height="136">
+          <path d="M60 4 L112 28 V72 C112 104 88 124 60 132 C32 124 8 104 8 72 V28 Z" fill="rgba(23,28,52,0.9)" stroke="url(#ownerGrad)" stroke-width="2"/>
+          <path d="M60 4 L112 28 V72 C112 104 88 124 60 132 C32 124 8 104 8 72 V28 Z" fill="none" stroke="url(#ownerGrad)" stroke-width="0.6" transform="scale(0.9)" transform-origin="60 68"/>
+          <path d="M60 40 L70 62 L94 66 L76 82 L81 106 L60 94 L39 106 L44 82 L26 66 L50 62 Z" fill="var(--gold-bright)" opacity="0.92"/>
+          <defs>
+            <linearGradient id="ownerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f5e8bf"/>
+              <stop offset="100%" stop-color="#9a7a22"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="rank-tag owner">Owner · Rank I</div>
+      <div class="rank-name">Mythical Imon</div>
+      <div class="rank-role">Founder &amp; Charter-holder</div>
+    </div>
+
+    <div class="lineage"></div>
+
+    <div class="rank-card">
+      <div class="sigil admin">
+        <div class="sigil-glow"></div>
+        <svg viewBox="0 0 104 118" width="94" height="106">
+          <path d="M52 3 L97 24 V62 C97 90 76 108 52 115 C28 108 7 90 7 62 V24 Z" fill="rgba(23,28,52,0.9)" stroke="url(#adminGrad)" stroke-width="2"/>
+          <path d="M52 34 L60 54 L82 57 L66 71 L70 92 L52 82 L34 92 L38 71 L22 57 L44 54 Z" fill="var(--silver)" opacity="0.9"/>
+          <defs>
+            <linearGradient id="adminGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d3d8e6"/>
+              <stop offset="100%" stop-color="#6b7387"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="rank-tag admin">Admin · Rank II</div>
+      <div class="rank-name">Mythica Raisa</div>
+      <div class="rank-role">Keeper of the Roll</div>
+    </div>
+  </div>
+</section>
+
+<section id="roster">
+  <div class="section-head">
+    <div class="section-eyebrow">The Roll</div>
+    <h2 class="section-title">Standing Members</h2>
+    <p class="section-sub">Every soul below has taken the oath. Rank rises with time served, not tenure alone.</p>
+  </div>
+
+  <div class="roster-wrap">
+    <div class="roster-grid" id="rosterGrid">
+      <!-- member tiles injected by script -->
+      <div class="roster-more">+ 41 MORE — FULL ROLL VISIBLE AFTER INDUCTION</div>
+    </div>
+  </div>
+</section>
+
+<section class="oath">
+  <div class="oath-mark">⚔</div>
+  <p>To join is to be counted. Press the sigil below, and your name is submitted to <strong>Mythica Raisa</strong> for review. The Council answers within a day.</p>
+  <button class="join-btn" id="joinBtn2">JOIN CLAN</button>
+</section>
+
+<footer>
+  <div>MYTHICAL CLAN CHARTER · FOUNDED BY MYTHICAL IMON</div>
+  <div>47 MEMBERS · 2 COUNCIL SEATS · 3 OPEN SLOTS</div>
+</footer>
+
+<script>
+  // Starfield background
+  (function(){
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let w, h, stars = [];
+    function resize(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({length: Math.min(120, Math.floor(w/14))}, () => ({
+        x: Math.random()*w, y: Math.random()*h,
+        r: Math.random()*1.2 + 0.3,
+        a: Math.random()*0.6 + 0.15,
+        s: Math.random()*0.015 + 0.003
+      }));
+    }
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function draw(t){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = '#c9a227';
+      stars.forEach(st => {
+        const flicker = reduceMotion ? st.a : st.a + Math.sin(t*st.s*60 + st.x) * 0.15;
+        ctx.globalAlpha = Math.max(0, flicker);
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI*2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if(!reduceMotion) requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+  })();
+
+  // Member roster
+  const names = [
+    "Draven Kael","Nyra Solveig","Torin Ashwake","Lyssa Vantor","Kade Emberlin",
+    "Sera Nightglass","Rurik Stone","Alira Thornwood","Bexley Vane","Corin Halewind"
+  ];
+  const grid = document.getElementById('rosterGrid');
+  const more = grid.querySelector('.roster-more');
+  names.forEach(name => {
+    const tile = document.createElement('div');
+    tile.className = 'member-tile';
+    tile.innerHTML = `
+      <div class="sigil member">
+        <div class="sigil-glow"></div>
+        <svg viewBox="0 0 76 86" width="60" height="68">
+          <path d="M38 2 L71 17 V45 C71 65 56 79 38 84 C20 79 5 65 5 45 V17 Z" fill="rgba(23,28,52,0.9)" stroke="#a9743c" stroke-width="1.6"/>
+          <circle cx="38" cy="40" r="9" fill="#a9743c" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="rank-tag member">Member</div>
+      <div class="rank-name">${name}</div>
+    `;
+    grid.insertBefore(tile, more);
+  });
+
+  // Join buttons
+  function bindJoin(btn){
+    btn.addEventListener('click', () => {
+      if (btn.classList.contains('sent')) return;
+      btn.classList.add('sent');
+      btn.textContent = 'REQUEST SENT ✓';
+    });
+  }
+  bindJoin(document.getElementById('joinBtn'));
+  bindJoin(document.getElementById('joinBtn2'));
+</script>
+
+</body>
+</html>
